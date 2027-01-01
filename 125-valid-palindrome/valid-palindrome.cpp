@@ -1,22 +1,25 @@
 class Solution {
 public:
-    bool isPalindrome(string s) {
-        int start = 0;
-        int end = s.size()-1;
-        while(start<end){
-            if(!isalnum(s[start])) {
-                start++; 
+    bool isPalindrome(string st) {
+        int n =st.size();
+        int i=0,j=n-1;
+        while(i<j){
+            char x=st[i],y=st[j];
+            if(x>=65 && x<=90) x+=32;
+            if(y>=65 && y<=90) y+=32;
+            if(!isalnum(x)){
+                i++;
+                continue;
             }
-            else if(!isalnum(s[end])) {
-                end--; 
+            if(!isalnum(y)){
+                j--;
+                continue;
             }
-            else if(tolower(s[start]) != tolower(s[end])) {
-                return 0; 
-            }else{
-                start++;
-                end--;
-            } 
+            if(x!=y)
+                return false;
+            i++;
+            j--;
         }
-        return 1;
+        return true;
     }
 };
